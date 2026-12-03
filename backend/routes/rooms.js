@@ -1,5 +1,5 @@
 import express from 'express';
-import { admin, protect } from '../middleware/auth.js';
+import { admin, protectSensitive } from '../middleware/auth.js';
 import Room from '../models/Room.js';
 
 const router = express.Router();
@@ -27,7 +27,7 @@ router.get('/:id', async (req, res) => {
 // @desc    Create a room
 // @route   POST /api/rooms
 // @access  Private/Admin
-router.post('/', protect, admin, async (req, res) => {
+router.post('/', protectSensitive, admin, async (req, res) => {
   const { name, location, capacity, image, description } = req.body;
 
   const room = new Room({
@@ -45,7 +45,7 @@ router.post('/', protect, admin, async (req, res) => {
 // @desc    Update a room
 // @route   PUT /api/rooms/:id
 // @access  Private/Admin
-router.put('/:id', protect, admin, async (req, res) => {
+router.put('/:id', protectSensitive, admin, async (req, res) => {
   const { name, location, capacity, image, description } = req.body;
 
   const room = await Room.findById(req.params.id);
@@ -67,7 +67,7 @@ router.put('/:id', protect, admin, async (req, res) => {
 // @desc    Delete a room
 // @route   DELETE /api/rooms/:id
 // @access  Private/Admin
-router.delete('/:id', protect, admin, async (req, res) => {
+router.delete('/:id', protectSensitive, admin, async (req, res) => {
   const room = await Room.findById(req.params.id);
 
   if (room) {

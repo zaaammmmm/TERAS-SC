@@ -8,6 +8,10 @@
   ],
   "rewrites": [
     {
+      "source": "/terassc/api/(.*)",
+      "destination": "https://be-terassc.vercel.app/$1"
+    },
+    {
       "source": "/terassc/assets/(.*)",
       "destination": "/assets/$1"
     },

@@ -1,33 +1,25 @@
-import { Calendar, History, LayoutDashboard, LogOut, X } from 'lucide-react';
+import { ArrowLeft, Calendar, History, LayoutDashboard, LogOut, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { MYSUKA_PORTAL_DASHBOARD_URL } from '../../config/api.js';
+import { useAuth } from '../../contexts/AuthContext.jsx';
 
 const SidebarUser = ({ isOpen, onClose }) => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { user, authSource, logout } = useAuth();
   const [logoutMessage, setLogoutMessage] = useState('');
 
-  const token = localStorage.getItem('token');
-  const isAuthenticated = !!token;
+  const isAuthenticated = !!user;
 
-  const handleLogout = (e) => {
+  const handleLogout = async (e) => {
     e.preventDefault();
-
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    sessionStorage.removeItem('isAuthenticated');
-    sessionStorage.removeItem('userRole');
-
-    // Notifikasi berhasil logout
+    await logout();
     setLogoutMessage('Anda telah berhasil logout.');
-
-    // Hilangkan pesan otomatis setelah 3 detik
     setTimeout(() => setLogoutMessage(''), 3000);
-
-    // Redirect ke halaman login setelah 1.5 detik
     setTimeout(() => {
       navigate('/', { replace: true });
-    }, 1500);
+    }, 800);
   };
 
   const baseLinkClass =
@@ -42,7 +34,6 @@ const SidebarUser = ({ isOpen, onClose }) => {
 
   return (
     <>
-      {/* Overlay (mobile only) */}
       {isOpen && (
         <div
           className="fixed inset-0 bg-black bg-opacity-60 z-40 md:hidden transition-opacity duration-300"
@@ -50,7 +41,6 @@ const SidebarUser = ({ isOpen, onClose }) => {
         ></div>
       )}
 
-      {/* Sidebar Container */}
       <div
         className={`
           w-11/12 max-w-[280px] h-screen fixed top-0 right-0 p-5 
@@ -60,7 +50,6 @@ const SidebarUser = ({ isOpen, onClose }) => {
           md:translate-x-0 md:shadow-lg md:border-l md:border-gray-200
         `}
       >
-        {/* Tombol close (mobile only) */}
         <div className="md:hidden flex justify-end mb-4">
           <button
             onClick={onClose}
@@ -70,12 +59,10 @@ const SidebarUser = ({ isOpen, onClose }) => {
           </button>
         </div>
 
-        {/* Header */}
         <h4 className="px-2 text-xs text-gray-500 tracking-wider font-medium mb-5 uppercase">
           Menu Reservasi
         </h4>
 
-        {/* Navigasi */}
         <nav className="flex flex-col gap-2 flex-grow overflow-y-auto">
           <Link to="/dashboard" className={getLinkClass('/dashboard')} onClick={onClose}>
             <LayoutDashboard className="w-5 h-5" />
@@ -97,22 +84,31 @@ const SidebarUser = ({ isOpen, onClose }) => {
             Riwayat
           </Link>
 
-          {/* Logout */}
-          <a
-            href="/"
-            onClick={(e) => {
-              handleLogout(e);
-              onClose();
-            }}
-            className="flex items-center gap-3 p-2 rounded-xl text-red-600 transition-colors duration-200 hover:bg-red-50 hover:text-red-700 mt-auto shadow-md"
-          >
-            <LogOut className="w-5 h-5" />
-            Log out
-          </a>
+          {authSource === 'mysuka' ? (
+            <a
+              href={MYSUKA_PORTAL_DASHBOARD_URL}
+              onClick={onClose}
+              className="flex items-center gap-3 p-2.5 rounded-xl bg-[#E4F1E8] text-[#155E38] font-semibold transition-colors duration-200 hover:bg-[#d2e8d9] mt-auto no-underline"
+            >
+              <ArrowLeft className="w-5 h-5" />
+              Kembali ke My-SUKA
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={(e) => {
+                handleLogout(e);
+                onClose();
+              }}
+              className="flex items-center gap-3 p-2 rounded-xl text-red-600 transition-colors duration-200 hover:bg-red-50 hover:text-red-700 mt-auto shadow-md text-left"
+            >
+              <LogOut className="w-5 h-5" />
+              Log out
+            </button>
+          )}
         </nav>
       </div>
 
-      {/* Custom Logout Message (posisi tengah atas) */}
       {logoutMessage && (
         <div className="fixed top-5 left-1/2 transform -translate-x-1/2 z-[100] px-5 py-3 bg-green-600 text-white rounded-xl shadow-xl transition-all duration-300 animate-fadeInDown">
           {logoutMessage}

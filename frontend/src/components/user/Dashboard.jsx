@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CalendarDays, CheckCircle2, Clock3, Plus, Sparkles, XCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, Clock3, Plus, Sparkles, XCircle } from 'lucide-react';
+import { MYSUKA_PORTAL_DASHBOARD_URL } from '../../config/api';
 import { useAuth } from '../../contexts/AuthContext';
 import { useBookings } from '../../contexts/BookingContext';
 
@@ -11,7 +12,7 @@ const statusMeta = {
 };
 
 const Dashboard = () => {
-  const { user } = useAuth();
+  const { user, authSource } = useAuth();
   const { getUserBookings } = useBookings();
   const [userBookings, setUserBookings] = useState([]);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -56,8 +57,35 @@ const Dashboard = () => {
         <div className="dashboard-welcome-content">
           <span className="eyebrow"><Sparkles size={14} /> TERAS STUDENT CENTER</span>
           <h1>Halo, {firstName}.</h1>
+          {authSource === 'mysuka' && (
+            <div className="mb-3 flex items-center gap-3 text-xs text-emerald-100">
+              {user?.avatarUrl && (
+                <img
+                  src={user.avatarUrl}
+                  alt={user.name || 'Profil My-SUKA'}
+                  className="h-9 w-9 rounded-full object-cover border border-white/40"
+                />
+              )}
+              <div>
+                <div className="font-semibold text-white">{user?.name}</div>
+                <div className="opacity-85">
+                  {user?.nim ? `${user.nim} · ` : ''}Role lokal: {user?.role === 'admin' ? 'Admin' : 'Pengguna'}
+                </div>
+              </div>
+            </div>
+          )}
           <p>Ruang yang tepat bisa membuat ide berkembang. Mau mulai kegiatan apa hari ini?</p>
-          <Link to="/ruangan" className="dashboard-primary-action"><Plus size={17} /> Cari & pesan ruangan</Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link to="/ruangan" className="dashboard-primary-action"><Plus size={17} /> Cari & pesan ruangan</Link>
+            {authSource === 'mysuka' && (
+              <a
+                href={MYSUKA_PORTAL_DASHBOARD_URL}
+                className="inline-flex items-center gap-2 rounded-lg border border-white/40 bg-white/10 px-4 py-2.5 text-xs font-bold text-white no-underline transition-colors hover:bg-white/20"
+              >
+                <ArrowLeft size={15} /> Kembali ke My-SUKA
+              </a>
+            )}
+          </div>
         </div>
         <div className="dashboard-welcome-art" aria-hidden="true">
           <div className="dashboard-art-window"><span /><span /><span /><div className="dashboard-art-table" /><div className="dashboard-art-chair one" /><div className="dashboard-art-chair two" /></div>

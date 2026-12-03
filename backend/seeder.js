@@ -16,7 +16,9 @@ const importData = async () => {
         name: 'Admin',
         email: 'admin@teras-sc.id',
         password: 'admin123',
-        role: 'admin'
+        role: 'admin',
+        authSource: 'local',
+        localLoginAllowed: true
       });
       await admin.save();
     }
@@ -28,7 +30,9 @@ const importData = async () => {
         name: 'User',
         email: 'user@student.uin-suka.ac.id',
         password: '12345',
-        role: 'user'
+        role: 'user',
+        authSource: 'local',
+        localLoginAllowed: false
       });
       await user.save();
     }
@@ -40,7 +44,9 @@ const importData = async () => {
         name: 'User2',
         email: 'user2@student.uin-suka.ac.id',
         password: '12345',
-        role: 'user'
+        role: 'user',
+        authSource: 'local',
+        localLoginAllowed: false
       });
       await user2.save();
     }
@@ -52,7 +58,9 @@ const importData = async () => {
         name: 'User3',
         email: 'user3@student.uin-suka.ac.id',
         password: '12345',
-        role: 'user'
+        role: 'user',
+        authSource: 'local',
+        localLoginAllowed: false
       });
       await user3.save();
     }

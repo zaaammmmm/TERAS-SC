@@ -1,7 +1,7 @@
 // routes/bookings.js
 
 import express from 'express';
-import { admin, protect } from '../middleware/auth.js';
+import { admin, protect, protectSensitive } from '../middleware/auth.js';
 import Booking from '../models/Booking.js';
 import Room from '../models/Room.js';
 
@@ -63,7 +63,7 @@ router.get('/', protect, admin, async (req, res) => {
 // @desc    Create a booking
 // @route   POST /api/bookings
 // @access  Private
-router.post('/', protect, async (req, res) => {
+router.post('/', protectSensitive, async (req, res) => {
   const { room: roomName, date, startTime, endTime, purpose, participants } = req.body;
 
   const roomDoc = await Room.findOne({ name: roomName });
@@ -88,7 +88,7 @@ router.post('/', protect, async (req, res) => {
 // @desc    Update booking status (admin)
 // @route   PUT /api/bookings/:id
 // @access  Private/Admin
-router.put('/:id', protect, admin, async (req, res) => {
+router.put('/:id', protectSensitive, admin, async (req, res) => {
   const { status } = req.body;
 
   const booking = await Booking.findById(req.params.id);
@@ -105,7 +105,7 @@ router.put('/:id', protect, admin, async (req, res) => {
 // @desc    Delete a booking
 // @route   DELETE /api/bookings/:id
 // @access  Private
-router.delete('/:id', protect, async (req, res) => {
+router.delete('/:id', protectSensitive, async (req, res) => {
   const booking = await Booking.findById(req.params.id);
 
   if (booking) {

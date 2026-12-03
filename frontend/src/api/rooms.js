@@ -1,18 +1,14 @@
-import { API_BASE_URL } from "../config/api.js";
+import { apiFetch } from "../config/api.js";
 
 // Helper function to get auth headers
-const getAuthHeaders = () => {
-  const token = localStorage.getItem("token");
-  return {
-    "Content-Type": "application/json",
-    ...(token && { Authorization: `Bearer ${token}` }),
-  };
-};
+const getAuthHeaders = () => ({
+  "Content-Type": "application/json",
+});
 
 // Get all rooms
 export const getAllRooms = async () => {
   try {
-    const response = await fetch(`${API_BASE_URL}/rooms`, {
+    const response = await apiFetch("/rooms", {
       method: "GET",
       headers: getAuthHeaders(),
     });
@@ -32,7 +28,7 @@ export const getAllRooms = async () => {
 // Get single room by ID
 export const getRoomById = async (roomId) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/rooms/${roomId}`, {
+    const response = await apiFetch(`/rooms/${roomId}`, {
       method: "GET",
       headers: getAuthHeaders(),
     });
@@ -52,7 +48,7 @@ export const getRoomById = async (roomId) => {
 // Create a new room (admin only)
 export const createRoom = async (roomData) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/rooms`, {
+    const response = await apiFetch("/rooms", {
       method: "POST",
       headers: getAuthHeaders(),
       body: JSON.stringify(roomData),
@@ -73,7 +69,7 @@ export const createRoom = async (roomData) => {
 // Update a room (admin only)
 export const updateRoom = async (roomId, roomData) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/rooms/${roomId}`, {
+    const response = await apiFetch(`/rooms/${roomId}`, {
       method: "PUT",
       headers: getAuthHeaders(),
       body: JSON.stringify(roomData),
@@ -94,7 +90,7 @@ export const updateRoom = async (roomId, roomData) => {
 // Delete a room (admin only)
 export const deleteRoom = async (roomId) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/rooms/${roomId}`, {
+    const response = await apiFetch(`/rooms/${roomId}`, {
       method: "DELETE",
       headers: getAuthHeaders(),
     });
@@ -114,8 +110,8 @@ export const deleteRoom = async (roomId) => {
 // Get all bookings for a room
 export const getRoomBookings = async (roomId) => {
   try {
-    const response = await fetch(
-      `${API_BASE_URL}/rooms/${roomId}/bookings`,
+    const response = await apiFetch(
+      `/rooms/${roomId}/bookings`,
       {
         method: "GET",
         headers: getAuthHeaders(),
@@ -137,8 +133,8 @@ export const getRoomBookings = async (roomId) => {
 // Create a new booking for a room
 export const createRoomBooking = async (roomId, bookingData) => {
   try {
-    const response = await fetch(
-      `${API_BASE_URL}/rooms/${roomId}/bookings`,
+    const response = await apiFetch(
+      `/rooms/${roomId}/bookings`,
       {
         method: "POST",
         headers: getAuthHeaders(),
@@ -161,8 +157,8 @@ export const createRoomBooking = async (roomId, bookingData) => {
 // Update a booking for a room
 export const updateRoomBooking = async (roomId, bookingId, bookingData) => {
   try {
-    const response = await fetch(
-      `${API_BASE_URL}/rooms/${roomId}/bookings/${bookingId}`,
+    const response = await apiFetch(
+      `/rooms/${roomId}/bookings/${bookingId}`,
       {
         method: "PUT",
         headers: getAuthHeaders(),
@@ -185,8 +181,8 @@ export const updateRoomBooking = async (roomId, bookingId, bookingData) => {
 // Delete a booking for a room
 export const deleteRoomBooking = async (roomId, bookingId) => {
   try {
-    const response = await fetch(
-      `${API_BASE_URL}/rooms/${roomId}/bookings/${bookingId}`,
+    const response = await apiFetch(
+      `/rooms/${roomId}/bookings/${bookingId}`,
       {
         method: "DELETE",
         headers: getAuthHeaders(),

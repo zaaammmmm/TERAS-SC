@@ -8,8 +8,8 @@ import {
   updateBookingStatus as apiUpdateBookingStatus,
 } from '../api/bookings';
 
-// Helper to get token
-const getToken = () => localStorage.getItem('token');
+// Helper to indicate cookie-backed session
+const getToken = () => null;
 
 // Custom hook for managing bookings state
 export const useBookings = () => {

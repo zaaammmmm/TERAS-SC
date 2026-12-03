@@ -1,25 +1,25 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
-  CalendarClock, ChartNoAxesCombined, DoorOpen, History,
+  ArrowLeft, CalendarClock, ChartNoAxesCombined, DoorOpen, History,
   LayoutDashboard, LogOut, ShieldCheck, X,
 } from 'lucide-react';
+import { MYSUKA_PORTAL_DASHBOARD_URL } from '../../config/api.js';
+import { useAuth } from '../../contexts/AuthContext.jsx';
 
 const SidebarAdmin = ({ isOpen, onClose }) => {
   const navigate = useNavigate();
+  const { authSource, logout } = useAuth();
   const [logoutMessage, setLogoutMessage] = useState('');
 
-  const handleLogout = (event) => {
+  const handleLogout = async (event) => {
     event.preventDefault();
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    sessionStorage.removeItem('isAuthenticated');
-    sessionStorage.removeItem('userRole');
+    await logout();
     setLogoutMessage('Anda telah keluar dari akun.');
     window.setTimeout(() => {
       onClose?.();
       navigate('/', { replace: true });
-    }, 700);
+    }, 500);
   };
 
   const links = [
@@ -55,7 +55,15 @@ const SidebarAdmin = ({ isOpen, onClose }) => {
           <strong>Kelola ruang lebih baik</strong>
           <p>Pantau permintaan dan penggunaan ruang Student Center.</p>
         </div>
-        <button type="button" className="admin-sidebar-logout" onClick={handleLogout}><LogOut size={17} /> Keluar dari akun</button>
+        {authSource === 'mysuka' ? (
+          <a href={MYSUKA_PORTAL_DASHBOARD_URL} className="admin-sidebar-logout no-underline" onClick={onClose}>
+            <ArrowLeft size={17} /> Kembali ke My-SUKA
+          </a>
+        ) : (
+          <button type="button" className="admin-sidebar-logout" onClick={handleLogout}>
+            <LogOut size={17} /> Keluar dari akun
+          </button>
+        )}
         {logoutMessage && <div className="admin-logout-toast">{logoutMessage}</div>}
       </aside>
     </>

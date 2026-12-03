@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  ArrowUpRight, CalendarDays, CheckCircle2, Clock3, DoorOpen,
+  ArrowLeft, ArrowUpRight, CalendarDays, CheckCircle2, Clock3, DoorOpen,
   History, ListChecks, RefreshCw, TrendingUp,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getAllRooms } from '../../api/rooms';
+import { MYSUKA_PORTAL_DASHBOARD_URL } from '../../config/api';
+import { useAuth } from '../../contexts/AuthContext';
 import { useBookings } from '../../contexts/BookingContext';
 
 const formatDate = (value) => {
@@ -21,6 +23,7 @@ const statusTone = (status) => {
 };
 
 const DashboardAdmin = () => {
+  const { authSource } = useAuth();
   const { bookings = [], isLoaded, error, loadAllBookings } = useBookings();
   const [rooms, setRooms] = useState([]);
   const [roomsLoading, setRoomsLoading] = useState(true);
@@ -93,6 +96,11 @@ const DashboardAdmin = () => {
             <Link to="/admin/rooms" className="admin-button admin-button-outline">
               <DoorOpen size={16} /> Lihat ruangan
             </Link>
+            {authSource === 'mysuka' && (
+              <a href={MYSUKA_PORTAL_DASHBOARD_URL} className="admin-button admin-button-outline">
+                <ArrowLeft size={16} /> Kembali ke My-SUKA
+              </a>
+            )}
           </div>
         </div>
         <div className="admin-welcome-aside" aria-hidden="true">

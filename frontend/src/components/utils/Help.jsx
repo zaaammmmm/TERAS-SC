@@ -3,9 +3,11 @@
 import { useState } from 'react';
 import { FaArrowLeft } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../contexts/AuthContext';
 
 const Help = () => {
     const navigate = useNavigate();
+    const { user } = useAuth();
     
     const [formData, setFormData] = useState({
         nama: '',
@@ -25,8 +27,7 @@ const Help = () => {
 
     const handleBackToDashboard = () => {
         // Logika cerdas untuk kembali ke Dashboard yang sesuai (User atau Admin)
-        const userRole = sessionStorage.getItem('userRole');
-        if (userRole === 'admin') {
+        if (user?.role === 'admin') {
             navigate('/admin/dashboard');
         } else {
             navigate('/dashboard');

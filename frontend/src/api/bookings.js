@@ -1,18 +1,20 @@
 // src/api/bookings.js
-import { API_BASE_URL } from "../config/api.js";
+import { apiFetch } from "../config/api.js";
 
 // Helper function to get auth headers
 const getAuthHeaders = (token) => {
   return {
     "Content-Type": "application/json",
-    ...(token && { Authorization: `Bearer ${token}` }),
+    ...(token && typeof token === "string" && token !== "cookie-session"
+      ? { Authorization: `Bearer ${token}` }
+      : {}),
   };
 };
 
 // Create a new booking
 export const createBooking = async (bookingData, token) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/bookings`, {
+    const response = await apiFetch("/bookings", {
       method: "POST",
       headers: getAuthHeaders(token),
       body: JSON.stringify({
@@ -40,7 +42,7 @@ export const createBooking = async (bookingData, token) => {
 // Get user's bookings (TETAP ADA)
 export const getUserBookings = async (token) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/bookings/mybookings`, {
+    const response = await apiFetch("/bookings/mybookings", {
       method: "GET",
       headers: getAuthHeaders(token),
     });
@@ -60,7 +62,7 @@ export const getUserBookings = async (token) => {
 // Get all bookings (Authenticated users - for general viewing)
 export const getGlobalBookings = async (token) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/bookings/global`, {
+    const response = await apiFetch("/bookings/global", {
       method: "GET",
       headers: getAuthHeaders(token),
     });
@@ -80,7 +82,7 @@ export const getGlobalBookings = async (token) => {
 // Get all bookings (admin only)
 export const getAllBookings = async (token) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/bookings`, {
+    const response = await apiFetch("/bookings", {
       method: "GET",
       headers: getAuthHeaders(token),
     });
@@ -100,7 +102,7 @@ export const getAllBookings = async (token) => {
 // Get booking stats (admin only)
 export const getBookingStats = async (token) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/bookings/stats`, {
+    const response = await apiFetch("/bookings/stats", {
       method: "GET",
       headers: getAuthHeaders(token),
     });
@@ -120,7 +122,7 @@ export const getBookingStats = async (token) => {
 // Update booking status (admin only)
 export const updateBookingStatus = async (bookingId, status, token) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/bookings/${bookingId}`, {
+    const response = await apiFetch(`/bookings/${bookingId}`, {
       method: "PUT",
       headers: getAuthHeaders(token),
       body: JSON.stringify({ status }),
@@ -141,7 +143,7 @@ export const updateBookingStatus = async (bookingId, status, token) => {
 // Delete a booking
 export const deleteBooking = async (bookingId, token) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/bookings/${bookingId}`, {
+    const response = await apiFetch(`/bookings/${bookingId}`, {
       method: "DELETE",
       headers: getAuthHeaders(token),
     });
@@ -162,7 +164,7 @@ export const deleteBooking = async (bookingId, token) => {
 export const getTodayRoomPreview = async (date) => {
   try {
     const query = date ? `?date=${encodeURIComponent(date)}` : '';
-    const response = await fetch(`${API_BASE_URL}/bookings/preview${query}`, {
+    const response = await apiFetch(`/bookings/preview${query}`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
     });

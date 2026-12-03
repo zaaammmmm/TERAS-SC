@@ -11,6 +11,7 @@ import { BookingProvider } from './contexts/BookingContext.jsx';
 // Import Halaman Publik
 import LandingPage from './components/LandingPage';
 import Login from './components/auth/Login';
+import SsoCallback from './components/auth/SsoCallback.jsx';
 
 // Import Halaman Aplikasi
 import BookingsAdmin from './components/admin/BookingsAdmin';
@@ -37,6 +38,7 @@ function App() {
           {/* ======================================================== */}
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/sso-callback" element={<SsoCallback />} />
 
           {/* ======================================================== */}
           {/* RUTE UMUM TERPROTEKSI (Untuk User atau Admin)            */}

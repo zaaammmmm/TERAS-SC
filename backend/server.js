@@ -5,9 +5,12 @@ import express from "express";
 import mongoose from "mongoose";
 
 // Import models to register them
+import "./models/AuditLog.js";
 import "./models/Booking.js";
-import "./models/SsoHandoff.js";
 import "./models/Room.js";
+import "./models/Session.js";
+import "./models/SsoHandoff.js";
+import "./models/SsoTransaction.js";
 import "./models/User.js";
 
 // Routes
@@ -17,23 +20,16 @@ import roomRoutes from "./routes/rooms.js";
 
 // Import the connectDB function from the db.js file
 import { connectDB } from "./config/db.js";
+import { getAllowedOrigins } from "./utils/sso.js";
 
 dotenv.config();
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 5000;
 
 // CORS configuration
-const allowedOrigins = [
-  "https://terassc.netlify.app",
-  "https://terassc.vercel.app",
-  "http://localhost:5173",
-  "http://localhost:5174",
-  "http://localhost:3000",
-  "http://localhost:3001",
-  "http://localhost:5000",
-  process.env.FRONTEND_URL,
-].filter(Boolean);
+const allowedOrigins = getAllowedOrigins();
 
 const corsOptions = {
   origin(origin, callback) {
@@ -45,6 +41,7 @@ const corsOptions = {
     }
   },
   credentials: true,
+  allowedHeaders: ["Content-Type", "Authorization", "X-CSRF-Token", "X-Background-Check"],
 };
 
 // Middleware
@@ -53,6 +50,9 @@ app.use(express.json());
 
 // Ensure MongoDB is connected before handling API requests
 app.use(async (req, res, next) => {
+  if (process.env.NODE_ENV === "test" && !process.env.MONGODB_URI) {
+    return next();
+  }
   try {
     await connectDB();
     next();
@@ -68,12 +68,15 @@ app.use(async (req, res, next) => {
 app.use("/auth", authRoutes);
 app.use("/rooms", roomRoutes);
 app.use("/bookings", bookingRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/rooms", roomRoutes);
+app.use("/api/bookings", bookingRoutes);
 
 app.use("/", (req, res) => {
   res.json("req dari" + req.path);
 });
 
-if (!process.env.VERCEL) {
+if (!process.env.VERCEL && process.env.NODE_ENV !== "test") {
   app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
   });
