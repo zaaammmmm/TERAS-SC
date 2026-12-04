@@ -62,6 +62,11 @@ export const AuthProvider = ({ children }) => {
     // Clean legacy localStorage tokens from older builds.
     localStorage.removeItem('token');
     localStorage.removeItem('user');
+    // Skip initial session check during SSO handshake to avoid expected 401 noise.
+    if (/\/(sso-start|sso-callback)\/?$/.test(window.location.pathname)) {
+      setLoading(false);
+      return;
+    }
     refreshSession();
   }, [refreshSession]);
 

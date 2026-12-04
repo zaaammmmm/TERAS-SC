@@ -8,6 +8,10 @@
   ],
   "rewrites": [
     {
+      "source": "/terassc/sso-start",
+      "destination": "https://be-terassc.vercel.app/auth/sso/login"
+    },
+    {
       "source": "/terassc/api/(.*)",
       "destination": "https://be-terassc.vercel.app/$1"
     },

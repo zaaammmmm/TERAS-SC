@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
+import { API_BASE_URL } from './config/api.js';
 
 // Import Layout dan Component Utama
 import DetailRuanganAdmin from './components/admin/DetailRuanganAdmin.jsx';
@@ -27,6 +29,14 @@ import RiwayatPeminjaman from './components/user/RiwayatPeminjaman';
 import HeaderAdmin from './components/utils/HeaderAdmin.jsx';
 import Help from './components/utils/Help'; // <-- IMPORT BARU
 
+// Fallback for local dev/non-Vercel hosts when /terassc/sso-start hits the SPA.
+function SsoStart() {
+  useEffect(() => {
+    window.location.replace(`${API_BASE_URL}/auth/sso/login${window.location.search}`);
+  }, []);
+  return null;
+}
+
 function App() {
   return (
     <AuthProvider>
@@ -38,6 +48,7 @@ function App() {
           {/* ======================================================== */}
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/sso-start" element={<SsoStart />} />
           <Route path="/sso-callback" element={<SsoCallback />} />
 
           {/* ======================================================== */}
