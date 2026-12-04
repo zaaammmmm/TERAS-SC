@@ -396,11 +396,13 @@ router.post('/sso/callback', callbackRateLimiter, async (req, res) => {
     });
   } catch (error) {
     const status = error.status === 400 || error.status === 401 ? 401 : 401;
+    const reason = [error.code, error.message].filter(Boolean).join(': ').slice(0, 200) || 'callback_failed';
+    console.error('SSO callback error:', reason);
     await writeAuditLog({
       event: 'sso_callback',
       authSource: 'mysuka',
       status: 'failure',
-      reason: error.code || 'callback_failed',
+      reason,
       req,
     });
     return res.status(status).json({ message: 'Verifikasi SSO gagal atau sudah kedaluwarsa' });

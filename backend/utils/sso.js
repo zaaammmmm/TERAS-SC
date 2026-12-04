@@ -215,7 +215,8 @@ export async function exchangeAuthorizationCode({ code, codeVerifier, redirectUr
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const err = new Error(data.message || data.error_description || 'Penukaran authorization code gagal');
+    const detail = data.message || data.error_description || data.error || 'Penukaran authorization code gagal';
+    const err = new Error(`exchange(${response.status}): ${detail}`);
     err.status = response.status;
     throw err;
   }
